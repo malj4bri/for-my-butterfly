@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>for my butterfly</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Georgia", serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f0f0f, #1f1f1f, #2c1b1b);
+      overflow: hidden;
+      color: white;
+      padding: 20px;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+      opacity: 0.7;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    .letter {
+      position: relative;
+      max-width: 750px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 40px;
+      line-height: 1.9;
+      font-size: 18px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.4);
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title {
+      font-size: 30px;
+      margin-bottom: 25px;
+      color: #ffd6e7;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-style: italic;
+      color: #ffd6e7;
+    }
+
+    @media(max-width:768px) {
+      .letter {
+        padding: 25px;
+        font-size: 16px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="letter">
+    <div class="title">my butterfly</div>
+
+    <p>
+      i dont even know how to explain what you became to me anymore somewhere between all the conversations the little moments the laughs the silence and even the difficult days you became home to me without me realizing it
+      <br><br>
+      sometimes i catch myself smiling because of something small you said hours ago sometimes your voice stays in my head the entire day and sometimes i just sit there thinking about how life somehow gave me someone as beautiful as you inside and out
+      <br><br>
+      being close to you gives me a kind of peace i genuinely cannot find anywhere else its not just love anymore its comfort its safety its the feeling of wanting to stay beside someone for a very very long time
+      <br><br>
+      i know i dont always say things perfectly and maybe i dont always express everything the way i should but what i feel for you is deeper than anything ive ever known i carry so much love for you inside me that it honestly scares me sometimes enough love to fill oceans enough to cover the whole world and somehow my heart still feels like it has more to give you
+      <br><br>
+      i love the smallest things about you without even trying to the way you talk the way you get quiet sometimes the way your presence alone changes my mood completely you became part of my everyday thoughts so naturally that now i cant imagine my days feeling the same without you in them
+      <br><br>
+      and if im honest i think a part of me will belong to you forever
+    </p>
+
+    <div class="footer">
+      im always yours always
+    </div>
+  </div>
+
+  <script>
+    const stars = document.querySelector('.stars');
+
+    for(let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      stars.appendChild(star);
+    }
+  </script>
+</body>
+</html>
